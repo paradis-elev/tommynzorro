@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mittens - Virtual Kitty Shop</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #dbe8ff, #e8d9ff, #ffd9f2);
+    margin: 0;
+    padding: 0;
+    color: #4a4a6a;
+  }
+
+  header {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #a06cd5;
+  }
+
+  header p {
+    font-style: italic;
+    color: #6a5acd;
+  }
+
+  .shop-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+
+  .product {
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 250px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+
+  .product:hover {
+    transform: translateY(-5px);
+  }
+
+  .product img {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  .product h3 {
+    margin: 0.5rem 0;
+    color: #7a5cc9;
+  }
+
+  .product p {
+    margin: 0.3rem 0;
+  }
+
+  .product button {
+    background-color: #c9a0ff;
+    border: none;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .product button:hover {
+    background-color: #a06cd5;
+  }
+
+  .cart-section {
+    background-color: rgba(255,255,255,0.9);
+    padding: 2rem;
+    margin: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .cart-section h2 {
+    text-align: center;
+    color: #7a5cc9;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  table th, table td {
+    padding: 0.8rem;
+    text-align: center;
+  }
+
+  table th {
+    background-color: #e8d9ff;
+    color: #4a4a6a;
+  }
+
+  table td {
+    background-color: #fff;
+  }
+
+  .checkout-btn {
+    display: block;
+    margin: 1.5rem auto 0;
+    background-color: #ffb6d9;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .checkout-btn:hover {
+    background-color: #ff90c1;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+  }
+
+  .decor {
+    font-size: 1.2rem;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🐚 Mittens 🐚</h1>
+    <p>Where seashells sparkle and kitties purr with opalite dreams 💎</p>
+  </header>
+
+  <section class="shop-container" id="shop">
+    <div class="product" data-name="Snowflake" data-price="49.99">
+      <img src="https://placekitten.com/250/200" alt="Snowflake the kitten">
+      <h3>Snowflake</h3>
+      <p>Soft white fur, loves to nap in seashell beds.</p>
+      <p>$49.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Pearl" data-price="59.99">
+      <img src="https://placekitten.com/251/200" alt="Pearl the kitten">
+      <h3>Pearl</h3>
+      <p>Playful and elegant with shimmering eyes.</p>
+      <p>$59.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Opal" data-price="54.99">
+      <img src="https://placekitten.com/252/200" alt="Opal the kitten">
+      <h3>Opal</h3>
+      <p>Gleams like the ocean under moonlight.</p>
+      <p>$54.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" data-name="Coral" data-price="44.99">
+      <img src="https://placekitten.com/253/200" alt="Coral the kitten">
+      <h3>Coral</h3>
+      <p>A pink-pawed sweetheart with a seashell charm.</p>
+      <p>$44.99</p>
+      <button>Add to Cart</button>
+    </div>
+  </section>
+
+  <section class="cart-section" id="cart">
+    <h2>Your Cart 🛒</h2>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Kitty</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h3 id="cartTotal">Total: $0.00</h3>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </section>
+
+  <footer>
+    <p>💎 Thank you for visiting <b>Mittens</b> – every kitty comes with a seashell hug 🐚</p>
+  </footer>
+
+<script>
+  const cart = {};
+
+  document.querySelectorAll('.product button').forEach(button => {
+    button.addEventListener('click', () => {
+      const product = button.parentElement;
+      const name = product.getAttribute('data-name');
+      const price = parseFloat(product.getAttribute('data-price'));
+      
+      if (cart[name]) {
+        cart[name].quantity += 1;
+      } else {
+        cart[name] = { price, quantity: 1 };
+      }
+      updateCart();
+    });
+  });
+
+  function updateCart() {
+    const tbody = document.querySelector('#cartTable tbody');
+    tbody.innerHTML = '';
+    let total = 0;
+    for (const [name, item] of Object.entries(cart)) {
+      const row = document.createElement('tr');
+      const itemTotal = item.price * item.quantity;
+      total += itemTotal;
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>$${item.price.toFixed(2)}</td>
+        <td>${item.quantity}</td>
+        <td>$${itemTotal.toFixed(2)}</td>
+        <td><button onclick="removeItem('${name}')">❌</button></td>
+      `;
+      tbody.appendChild(row);
+    }
+    document.getElementById('cartTotal').textContent = 'Total: $' + total.toFixed(2);
+  }
+
+  function removeItem(name) {
+    delete cart[name];
+    updateCart();
+  }
+
+  function checkout() {
+    if (Object.keys(cart).length === 0) {
+      alert('Your cart is empty!');
+      return;
+    }
+    let summary = 'Thank you for shopping at Mittens!\n\nYour order:\n';
+    let total = 0;
+    for (const [name, item] of Object.entries(cart)) {
+      summary += `${name} x${item.quantity} - $${(item.price * item.quantity).toFixed(2)}\n`;
+      total += item.price * item.quantity;
+    }
+    summary += '\nTotal: $' + total.toFixed(2);
+    alert(summary);
+  }
+</script>
+</body>
+</html>
+
